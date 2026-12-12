@@ -1,0 +1,11 @@
+@SmartQueueSystem.API_HostAddress = http://localhost:5034
+
+GET {{SmartQueueSystem.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{SmartQueueSystem.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
