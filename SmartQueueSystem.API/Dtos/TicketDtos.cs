@@ -3,7 +3,6 @@ using SmartQueue.API.Models;
 
 namespace SmartQueue.API.Dtos;
 
-// Nécessite d'avoir chargé Service (et Counter si présent)
 public record TicketResponse(
     long Id, int Number, TicketStatus Status,
     long ServiceId, string ServiceName,
@@ -13,7 +12,7 @@ public record TicketResponse(
     public static TicketResponse From(Ticket t) => new(
         t.Id, t.Number, t.Status,
         t.Service.Id, t.Service.Name,
-        t.Counter?.Id, t.Counter?.Name, t.Agent?.Id,
+        t.Counter?.Id, t.Counter?.Name, t.AgentId,
         t.CreatedAt, t.CalledAt, t.StartedAt, t.FinishedAt);
 }
 
@@ -21,7 +20,6 @@ public record DisplayResponse(string OrganizationName, List<DisplayResponse.Serv
 {
     public record ServiceBlock(long ServiceId, string Name, long Waiting, List<CounterCard> Counters);
 
-    // TicketNumber, Status et CalledAt sont null quand le guichet est disponible
     public record CounterCard(long CounterId, string Name, int? TicketNumber,
                               TicketStatus? Status, DateTime? CalledAt);
 }

@@ -10,7 +10,6 @@ public interface ITicketEventPublisher
     Task PublishAsync(TicketEvent e);
 }
 
-// Mêmes canaux que ton TicketEventListener Java
 public class SignalRTicketEventPublisher(IHubContext<TicketHub> hub) : ITicketEventPublisher
 {
     private const string Signal = "changed";
